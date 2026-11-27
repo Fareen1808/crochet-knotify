@@ -3,6 +3,7 @@ services:
   - type: web
     name: knotify-backend
     runtime: docker
+    plan: free
     dockerfilePath: ./Dockerfile
     dockerContext: .
     envVars:
