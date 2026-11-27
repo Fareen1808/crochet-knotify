@@ -1,20 +1,35 @@
+
 services:
   - type: web
     name: knotify-backend
-    runtime: java
-    buildCommand: ./mvnw clean package -DskipTests
-    startCommand: java -jar target/*.jar
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     envVars:
-      - key: PORT
-        value: 8002
-      - key: DATABASE_URL
+      - key: PGHOST
         fromDatabase:
           name: knotify-db
-          property: connectionURI
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: knotify-db
+          property: port
+      - key: PGDATABASE
+        fromDatabase:
+          name: knotify-db
+          property: database
+      - key: PGUSER
+        fromDatabase:
+          name: knotify-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: knotify-db
+          property: password
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ORIGINS
-        value: https://your-frontend.vercel.app
+        value: https://crochet-knotify.vercel.app
       - key: SPRING_PROFILES_ACTIVE
         value: prod
 
